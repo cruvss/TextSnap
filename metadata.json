@@ -2,7 +2,7 @@
     "uuid": "textsnap@cruvss.github.io",
     "name": "TextSnap",
     "description": "Select a screen region, extract text via OCR, and copy it to the clipboard. Microsoft PowerToys Text Extractor for GNOME.",
-    "shell-version": ["50"],
+    "shell-version": ["50","51"],
     "settings-schema": "org.gnome.shell.extensions.textsnap",
     "gettext-domain": "textsnap",
     "version": 1,
