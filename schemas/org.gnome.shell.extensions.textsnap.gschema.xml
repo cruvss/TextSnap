@@ -28,5 +28,17 @@
       <description>Auto-detect dark backgrounds and apply grayscale, inversion, and 2x upscaling</description>
     </key>
 
+    <key name="barcode-enabled" type="b">
+      <default>true</default>
+      <summary>Enable barcode and QR code detection</summary>
+      <description>Automatically detect and decode QR codes and barcodes in the captured region</description>
+    </key>
+
+    <key name="barcode-auto-open-url" type="b">
+      <default>false</default>
+      <summary>Auto-open decoded URLs</summary>
+      <description>Automatically open decoded http/https URLs in the default browser</description>
+    </key>
+
   </schema>
 </schemalist>

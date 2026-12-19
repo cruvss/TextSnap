@@ -10,6 +10,7 @@ echo "Packaging TextSnap for publication..."
 gnome-extensions pack \
     --extra-source=capture.js \
     --extra-source=ocr.js \
+    --extra-source=barcode.js \
     --force
 
 echo "Successfully created: $REPO_DIR/$OUTPUT_NAME"

@@ -116,9 +116,7 @@ To extract text in other languages, install the corresponding Tesseract language
 
 ## Future Updates
 
-- **Instant Capture on Selection Release**: Option to automatically extract text upon releasing the mouse drag without having to press Enter or click the capture button.
 - **Enhanced OCR Engine**: Integration options for higher-accuracy models and alternative local neural OCR engines (such as PaddleOCR or fine-tuned Tesseract LSTM models).
-- **Text Extraction History**: A panel menu dropdown to browse and copy previously extracted snippets.
 - **Barcode & QR Code Recognition**: Automatic detection and decoding of QR codes and barcodes with instant URL actions.
 - **Table & Multi-column Layout Preservation**: Improved whitespace retention to preserve tabular formatting in terminal and spreadsheet captures.
 - **On-screen Translation**: Quick-translate option for captured foreign-language text before copying.

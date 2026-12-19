@@ -108,6 +108,42 @@ export default class TextSnapPreferences extends ExtensionPreferences {
         );
         ocrGroup.add(preprocessRow);
 
+        const barcodeGroup = new Adw.PreferencesGroup({
+            title: _('Barcode & QR Code'),
+            description: _('Automatically decode QR codes and barcodes in the captured area'),
+        });
+        page.add(barcodeGroup);
+
+        const barcodeRow = new Adw.SwitchRow({
+            title: _('Barcode & QR Detection'),
+            subtitle: _('Scan captured regions for QR codes and 1D barcodes'),
+        });
+        settings.bind(
+            'barcode-enabled',
+            barcodeRow,
+            'active',
+            Gio.SettingsBindFlags.DEFAULT,
+        );
+        barcodeGroup.add(barcodeRow);
+
+        const autoOpenRow = new Adw.SwitchRow({
+            title: _('Auto-open URLs'),
+            subtitle: _('Immediately open decoded http/https links in your default browser'),
+        });
+        settings.bind(
+            'barcode-auto-open-url',
+            autoOpenRow,
+            'active',
+            Gio.SettingsBindFlags.DEFAULT,
+        );
+        settings.bind(
+            'barcode-enabled',
+            autoOpenRow,
+            'sensitive',
+            Gio.SettingsBindFlags.GET,
+        );
+        barcodeGroup.add(autoOpenRow);
+
         const infoGroup = new Adw.PreferencesGroup({
             title: _('Tips'),
         });

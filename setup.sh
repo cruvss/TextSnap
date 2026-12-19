@@ -5,9 +5,20 @@ EXT_UUID="textsnap@cruvss.github.io"
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 EXT_DEST_DIR="$HOME/.local/share/gnome-shell/extensions/$EXT_UUID"
 
+MISSING_PKGS=()
 if ! command -v tesseract &>/dev/null; then
-    echo "Installing dependencies..."
-    sudo dnf install -y tesseract tesseract-langpack-eng glib2-devel
+    MISSING_PKGS+=(tesseract tesseract-langpack-eng)
+fi
+if ! command -v zbarimg &>/dev/null; then
+    MISSING_PKGS+=(zbar)
+fi
+if ! command -v glib-compile-schemas &>/dev/null; then
+    MISSING_PKGS+=(glib2-devel)
+fi
+
+if [ ${#MISSING_PKGS[@]} -gt 0 ]; then
+    echo "Installing dependencies: ${MISSING_PKGS[*]}..."
+    sudo dnf install -y "${MISSING_PKGS[@]}"
 fi
 
 TESSDATA_DIR="$HOME/.local/share/tessdata"
@@ -30,6 +41,7 @@ cp "$REPO_DIR/metadata.json" "$EXT_DEST_DIR/"
 cp "$REPO_DIR/extension.js" "$EXT_DEST_DIR/"
 cp "$REPO_DIR/capture.js" "$EXT_DEST_DIR/"
 cp "$REPO_DIR/ocr.js" "$EXT_DEST_DIR/"
+cp "$REPO_DIR/barcode.js" "$EXT_DEST_DIR/"
 cp "$REPO_DIR/prefs.js" "$EXT_DEST_DIR/"
 cp "$REPO_DIR/schemas/"*.xml "$EXT_DEST_DIR/schemas/"
 
