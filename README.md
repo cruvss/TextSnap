@@ -117,14 +117,6 @@ To extract text in other languages, install the corresponding Tesseract language
 
 ---
 
-## Future Updates
-
-- **Enhanced OCR Engine**: Integration options for higher-accuracy models and alternative local neural OCR engines (such as PaddleOCR or fine-tuned Tesseract LSTM models).
-- **Table & Multi-column Layout Preservation**: Improved whitespace retention to preserve tabular formatting in terminal and spreadsheet captures.
-- **On-screen Translation**: Quick-translate option for captured foreign-language text before copying.
-
----
-
 ## Project Structure
 
 ```
