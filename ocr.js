@@ -66,12 +66,27 @@ function preprocessImage(inputPath, outputPath) {
     newPixbuf.savev(outputPath, 'png', [], []);
 }
 
+function getTessdataDir(lang) {
+    const userDir = GLib.build_filenamev([GLib.get_user_data_dir(), 'tessdata']);
+    const langs = lang.split('+').filter(Boolean);
+    const allPresent = langs.length > 0 && langs.every(l =>
+        GLib.file_test(GLib.build_filenamev([userDir, `${l}.traineddata`]), GLib.FileTest.EXISTS)
+    );
+    return allPresent ? userDir : null;
+}
+
 async function runTesseract(imagePath, lang = 'eng', psm = 6, cancellable = null) {
     const validLang = /^[a-zA-Z0-9_+]+$/.test(lang) ? lang : 'eng';
     const validPsm = (Number.isInteger(psm) && psm >= 0 && psm <= 13) ? psm : 6;
 
+    const args = ['tesseract', imagePath, 'stdout', '-l', validLang, '--psm', String(validPsm)];
+    const tessdataDir = getTessdataDir(validLang);
+    if (tessdataDir) {
+        args.push('--tessdata-dir', tessdataDir);
+    }
+
     const proc = Gio.Subprocess.new(
-        ['tesseract', imagePath, 'stdout', '-l', validLang, '--psm', String(validPsm)],
+        args,
         Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
     );
 

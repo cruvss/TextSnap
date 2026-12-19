@@ -10,6 +10,19 @@ if ! command -v tesseract &>/dev/null; then
     sudo dnf install -y tesseract tesseract-langpack-eng glib2-devel
 fi
 
+TESSDATA_DIR="$HOME/.local/share/tessdata"
+if [ ! -f "$TESSDATA_DIR/eng.traineddata" ]; then
+    echo "Downloading tessdata_best English model..."
+    mkdir -p "$TESSDATA_DIR"
+    TMP_DATA="$(mktemp "$TESSDATA_DIR/eng.traineddata.XXXXXX")"
+    if curl -fsSL "https://github.com/tesseract-ocr/tessdata_best/raw/main/eng.traineddata" -o "$TMP_DATA"; then
+        mv "$TMP_DATA" "$TESSDATA_DIR/eng.traineddata"
+    else
+        rm -f "$TMP_DATA"
+        echo "Warning: Failed to download tessdata_best; using system tessdata." >&2
+    fi
+fi
+
 echo "Installing extension to $EXT_DEST_DIR..."
 mkdir -p "$EXT_DEST_DIR/schemas"
 
