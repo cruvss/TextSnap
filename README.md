@@ -10,18 +10,21 @@ It integrates directly into GNOME Shell on Wayland, using GNOME's native area se
 
 - **Native GNOME Selection UI**: Leverages GNOME's built-in interactive area selector with corner/edge drag handles, magnifying loupe, and window snapping.
 - **Silent & In-Memory Capture**: Captures screen buffers directly through the compositor into memory (`tmpfs`). Bypasses shutter audio, screen flashes, GNOME screenshot notifications, and image saves to `~/Pictures/Screenshots`.
-- **Intelligent OCR Preprocessing**:
+- **QR Code & Barcode Scanning**:
+  - Automatically detects and decodes QR codes and 1D barcodes via `zbarimg` (with `zxing-cpp` / `pyzbar` Python fallback) before running text OCR, retrying small or dark-background codes with quiet-zone padding, 2× upscaling, and color inversion.
+  - Copies decoded payloads straight to the clipboard and adds quick **Open URL** notification actions for validated `http`/`https` links (with an optional auto-open toggle).
+- **Intelligent OCR Preprocessing & High-Accuracy Models**:
   - Automatically detects dark backgrounds (terminals, dark-mode editors) and inverts them to high-contrast black-on-white text.
   - 2× bilinear upscaling and grayscale conversion for optimal Tesseract recognition.
-  - Automatic fallback to sparse/automatic page segmentation mode if initial recognition is empty.
-- **Instant Clipboard Copy**: Automatically copies pure extracted text to the system clipboard and displays a notification with character and line counts.
-- **Modern Libadwaita Preferences**: Full GUI settings dialog to customize shortcuts, Tesseract languages (including multilingual like `eng+fra`), Page Segmentation Modes (PSM), and preprocessing toggles.
+  - Uses high-accuracy `tessdata_best` models from `~/.local/share/tessdata` when available, with automatic fallback to automatic page segmentation (`--psm 3`) if the configured mode yields no text.
+- **Instant Clipboard Copy**: Automatically copies extracted text or decoded payloads to the system clipboard and displays a notification preview with character and line counts.
+- **Modern Libadwaita Preferences**: Full GUI settings dialog to customize shortcuts, Tesseract languages (including multilingual like `eng+fra`), Page Segmentation Modes (PSM), image preprocessing, and barcode/QR scanning options.
 
 ---
 
 ## Compatibility & Requirements
 
-- **Desktop**: GNOME Shell 45, 46, 47, 48, 49, and 50 (Wayland & X11)
+- **Desktop**: GNOME Shell 45, 46, 47, 48, 49, 50, 51 (Wayland & X11)
 - **OS**: Fedora Linux (tested on Fedora 44 with GNOME 50), Ubuntu, Arch Linux, and other modern distributions.
 - **Dependencies**:
   - `tesseract` and language packs (e.g., `tesseract-langpack-eng`)
@@ -117,7 +120,6 @@ To extract text in other languages, install the corresponding Tesseract language
 ## Future Updates
 
 - **Enhanced OCR Engine**: Integration options for higher-accuracy models and alternative local neural OCR engines (such as PaddleOCR or fine-tuned Tesseract LSTM models).
-- **Barcode & QR Code Recognition**: Automatic detection and decoding of QR codes and barcodes with instant URL actions.
 - **Table & Multi-column Layout Preservation**: Improved whitespace retention to preserve tabular formatting in terminal and spreadsheet captures.
 - **On-screen Translation**: Quick-translate option for captured foreign-language text before copying.
 
